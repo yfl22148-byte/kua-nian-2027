@@ -30,6 +30,9 @@
     pointer-events:none;font-size:min(46vw,340px);font-weight:900;color:#fff;
     text-shadow:0 0 40px #ffd76a,0 0 120px #ff9d5c}
   #giant.pop{animation:pop .92s ease-out}
+  #giant.huge{font-size:min(80vw,580px);text-shadow:0 0 60px #ffd76a,0 0 180px #ff9d5c,0 0 260px #ff6b9d}
+  #giant.huge.pop{animation:popHuge .95s ease-out}
+  @keyframes popHuge{0%{transform:scale(1.9);opacity:0}22%{opacity:1}55%{transform:scale(1.06)}100%{transform:scale(1);opacity:.98}}
   @keyframes pop{0%{transform:scale(1.65);opacity:0}25%{opacity:1}100%{transform:scale(1);opacity:.96}}
   #wall{position:fixed;z-index:5;left:10px;bottom:86px;max-width:min(46vw,300px);
     display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
@@ -544,7 +547,7 @@ function setCount(ms){
 function giantShow(n){
   if(n===lastGiant)return;lastGiant=n;const g=$('giant');
   if(n<=0){g.style.display='none';return;}
-  g.textContent=n;g.style.display='flex';
+  g.textContent=n;g.style.display='flex';g.classList.toggle('huge',n<=5);
   g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop');
   tickSound(n===1);
 }
